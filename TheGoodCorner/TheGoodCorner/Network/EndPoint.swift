@@ -7,7 +7,7 @@
 import Foundation
 
 nonisolated struct EndPoint: Sendable {
-    private static let defaultBaseURL = "http://localhost:8080"
+    private static let defaultBaseURL = APIConfig.baseURL.absoluteString
 
     private static let contentTypeKey = "Content-Type"
     private static let acceptKey = "Accept"
