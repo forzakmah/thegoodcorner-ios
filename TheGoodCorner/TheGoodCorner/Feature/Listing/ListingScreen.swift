@@ -71,18 +71,55 @@ struct ListingScreen: View {
 
     @ViewBuilder
     private var mainContent: some View {
-        if listingViewModel.items.isEmpty {
+        // Empty only once every page is loaded: with a category filter, the next pages may still have matches.
+        if listingViewModel.items.isEmpty && !listingViewModel.canLoadMore {
             emptyListing
         } else {
             List {
                 ForEach(listingViewModel.items) { listing in
                     NavigationLink(value: listing) {
                         ListingRow(listing: listing, category: listingViewModel.category(by: listing.categoryId))
+                            .onAppear {
+                                loadMoreIfNeeded(after: listing)
+                            }
                     }
                 }
+
+                loadMoreFooter
             }
             .refreshable {
                 await listingViewModel.refresh()
+            }
+        }
+    }
+
+    /// Last row of the list: a spinner while there are more pages, or the error with a retry.
+    @ViewBuilder
+    private var loadMoreFooter: some View {
+        switch listingViewModel.paginationState {
+        case let .error(message):
+            VStack(spacing: 8) {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+
+                Button("Réessayer") {
+                    listingViewModel.retryLoadMore()
+                }
+                .buttonStyle(.bordered)
+            }
+            .frame(maxWidth: .infinity)
+            .listRowSeparator(.hidden)
+
+        case .idle, .loading:
+            if listingViewModel.canLoadMore {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .listRowSeparator(.hidden)
+                    .task(id: listingViewModel.page) {
+                        listingViewModel.loadMoreIfNeeded()
+                    }
             }
         }
     }
@@ -133,5 +170,11 @@ struct ListingScreen: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    
+    private func loadMoreIfNeeded(after listing: Listing) {
+        if listingViewModel.shouldLoadMore(after: listing) {
+            listingViewModel.loadMoreIfNeeded()
+        }
     }
 }
