@@ -32,6 +32,9 @@ struct ListingScreen: View {
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.immediately)
             .autocorrectionDisabled()
+            .navigationDestination(for: Listing.self) { listing in
+                DetailScreen(listing: listing, category: listingViewModel.category(by: listing.categoryId))
+            }
         }
         .task {
             await listingViewModel.load()
@@ -74,7 +77,7 @@ struct ListingScreen: View {
             List {
                 ForEach(listingViewModel.items) { listing in
                     NavigationLink(value: listing) {
-                       // TODO: Screen detail listing
+                        ListingRow(listing: listing, category: listingViewModel.category(by: listing.categoryId))
                     }
                 }
             }
