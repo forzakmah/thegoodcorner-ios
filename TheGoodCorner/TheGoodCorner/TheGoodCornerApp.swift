@@ -2,9 +2,13 @@ import SwiftUI
 
 @main
 struct TheGoodCornerApp: App {
+    
+    let dependencyInjection: DependencyInjectionHandler = .init()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+           ListingScreen()
+                .environmentObject(dependencyInjection.listingViewModel)
         }
     }
 }
