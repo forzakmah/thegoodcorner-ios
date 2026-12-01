@@ -117,6 +117,7 @@ struct ListingScreen: View {
                 ProgressView()
                     .frame(maxWidth: .infinity)
                     .listRowSeparator(.hidden)
+                    .accessibilityLabel("Chargement de la page suivante")
                     .task(id: listingViewModel.page) {
                         listingViewModel.loadMoreIfNeeded()
                     }
@@ -127,14 +128,15 @@ struct ListingScreen: View {
     private var emptyListing: some View {
         VStack(spacing: 10) {
             Image(systemName: listingViewModel.hasActiveFilters ? "magnifyingglass" : "tray")
-                .font(.system(size: 32, weight: .semibold))
+                .font(.largeTitle.weight(.semibold))
+                .accessibilityHidden(true)
 
             Text(
                 listingViewModel.hasActiveFilters
                     ? "Aucune annonce ne correspond à votre recherche"
                     : "Aucune annonce pour le moment"
             )
-            .font(.system(size: 12))
+            .font(.footnote)
             .multilineTextAlignment(.center)
 
             if listingViewModel.hasActiveFilters {
@@ -156,7 +158,8 @@ struct ListingScreen: View {
     private func errorView(_ message: String) -> some View {
         VStack(spacing: 12) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .font(.system(size: 32, weight: .semibold))
+                .font(.largeTitle.weight(.semibold))
+                .accessibilityHidden(true)
 
             Text(message)
                 .multilineTextAlignment(.center)

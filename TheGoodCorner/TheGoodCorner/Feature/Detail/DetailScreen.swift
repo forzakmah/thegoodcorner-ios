@@ -19,6 +19,10 @@ struct DetailScreen: View {
                 .aspectRatio(4/3, contentMode: .fit)
                 .overlay { LoadableImage(listing.imagesUrl?.small) }
                 .clipped()
+                // Informative image: one element with a label (the fallback's icon and text are not read separately).
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(listing.imagesUrl?.small == nil ? "Pas de photo" : "Photo de l'annonce \(listing.title)")
+                .accessibilityAddTraits(.isImage)
             
             if listing.isUrgent {
                 ImageTagView(style: .regular)
@@ -33,6 +37,8 @@ struct DetailScreen: View {
             
             if let category {
                 Chip(category.name, isSelected: false)
+                    // Display only here: not announced as a button that does nothing.
+                    .accessibilityRemoveTraits(.isButton)
             }
             
             Text(listing.title)
@@ -40,7 +46,7 @@ struct DetailScreen: View {
                 .bold()
             
             Text(listing.price.priceAsText)
-                .font(.system(size: 22, weight: .semibold))
+                .font(.title2.weight(.semibold))
                 
             Label(listing.createdAt.formatted(date: .long, time: .shortened), systemImage: "clock")
                 .font(.footnote)
@@ -90,6 +96,7 @@ struct DetailScreen: View {
                 Button {} label: {
                     Image(systemName: "heart")
                 }
+                .accessibilityLabel("Ajouter aux favoris")
             }
         }
         .ignoresSafeArea(edges: .top)

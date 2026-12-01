@@ -9,6 +9,8 @@ import SwiftUI
 struct LoadableImage: View {
 
     let url: URL?
+    
+    @ScaledMetric(relativeTo: .caption2) private var iconSize: CGFloat = 32
 
     init(_ url: URL?) {
         self.url = url
@@ -46,7 +48,7 @@ struct LoadableImage: View {
                     Image(systemName: "photo.trianglebadge.exclamationmark.fill")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 32, height: 32)
+                        .frame(width: iconSize, height: iconSize)
                     Text("Pas de photo")
                         .font(.caption2)
                 }

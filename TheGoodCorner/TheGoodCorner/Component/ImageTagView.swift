@@ -35,7 +35,10 @@ struct ImageTagView: View {
             .foregroundStyle(.white)
             .padding(.horizontal, style == .compact ? 6 : 10)
             .padding(.vertical, style == .compact ? 2 : 6)
-            .background(Color.red, in: Capsule())
+            .background(Color.brandOrange, in: Capsule())
+            // Read as "Urgent" only, without the symbol's name.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(tag)
     }
 }
 
