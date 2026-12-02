@@ -27,8 +27,8 @@ struct ListingScreen: View {
                     case .success: mainContent
                 }
             }
-            .navigationTitle("LeBonCoin")
-            .searchable(text: $listingViewModel.query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Recherche annonces")
+            .navigationTitle(L10n.Listing.navigationTitle)
+            .searchable(text: $listingViewModel.query, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.Listing.searchPrompt)
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.immediately)
             .autocorrectionDisabled()
@@ -42,7 +42,7 @@ struct ListingScreen: View {
     }
     
     private var chipAll: some View {
-        Chip("Tout", isSelected: filteredCategories.isEmpty) {
+        Chip(L10n.Listing.allCategories, isSelected: filteredCategories.isEmpty) {
             listingViewModel.filteredCategories.removeAll()
         }
     }
@@ -53,7 +53,7 @@ struct ListingScreen: View {
                 switch listingViewModel.categoryState {
                 case .loading: CategorySkeleton()
                 case .error:
-                    Chip("Réessayer", isSelected: false) {
+                    Chip(L10n.Common.retry, isSelected: false) {
                         Task { await listingViewModel.load() }
                     }
                 case let .success(categories):
@@ -104,7 +104,7 @@ struct ListingScreen: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                Button("Réessayer") {
+                Button(L10n.Common.retry) {
                     listingViewModel.retryLoadMore()
                 }
                 .buttonStyle(.bordered)
@@ -117,7 +117,7 @@ struct ListingScreen: View {
                 ProgressView()
                     .frame(maxWidth: .infinity)
                     .listRowSeparator(.hidden)
-                    .accessibilityLabel("Chargement de la page suivante")
+                    .accessibilityLabel(L10n.Listing.loadingNextPage)
                     .task(id: listingViewModel.page) {
                         listingViewModel.loadMoreIfNeeded()
                     }
@@ -133,19 +133,19 @@ struct ListingScreen: View {
 
             Text(
                 listingViewModel.hasActiveFilters
-                    ? "Aucune annonce ne correspond à votre recherche"
-                    : "Aucune annonce pour le moment"
+                    ? L10n.Listing.emptySearch
+                    : L10n.Listing.emptyList
             )
             .font(.footnote)
             .multilineTextAlignment(.center)
 
             if listingViewModel.hasActiveFilters {
-                Button("Effacer les filtres") {
+                Button(L10n.Listing.clearFilters) {
                     listingViewModel.clearFilters()
                 }
                 .buttonStyle(.bordered)
             } else {
-                Button("Actualiser") {
+                Button(L10n.Listing.refresh) {
                     Task { await listingViewModel.load() }
                 }
                 .buttonStyle(.bordered)
@@ -164,7 +164,7 @@ struct ListingScreen: View {
             Text(message)
                 .multilineTextAlignment(.center)
 
-            Button("Réessayer") {
+            Button(L10n.Common.retry) {
                 Task {
                     await listingViewModel.load()
                 }

@@ -24,6 +24,14 @@ The app follows an MVVM (Model-View-ViewModel) architecture pattern with depende
 - `EndPoint`: API endpoint configuration
 - `CustomError`: Custom error types
 
+#### **Configuration**
+- `Configuration/Debug.xcconfig` (Debug) and `Configuration/Prod.xcconfig` (Release) define `API_SCHEME` and `API_HOST`
+- `Info.plist` exposes them as `APIScheme` / `APIHost`, and `APIConfig` builds `baseURL` as `<scheme>://<host>`
+
+#### **Localization**
+- `Localizable.xcstrings` (String Catalog) with French as the source language and an English translation
+- The app follows the device language: an English device shows the UI in English
+
 #### **Dependency Injection**
 - `DependencyInjectionHandler`: Centralized dependency injection
 
@@ -45,5 +53,4 @@ The app follows an MVVM (Model-View-ViewModel) architecture pattern with depende
 - Claude Code to review the code, write tests and accessibility.
 
 ### Others
-- The baseURL is hardcoded inside an enum `APIConfig`; the best practice is to use `.xcconfig` files per environment.
 - The debug delay for the shimmer only exists in DEBUG builds.

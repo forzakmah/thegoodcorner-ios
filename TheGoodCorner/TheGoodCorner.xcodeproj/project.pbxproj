@@ -214,9 +214,10 @@
 				};
 			};
 			buildConfigurationList = 406163082F98EFCC008F3A80 /* Build configuration list for PBXProject "TheGoodCorner" */;
-			developmentRegion = en;
+			developmentRegion = fr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				fr,
 				en,
 				Base,
 			);

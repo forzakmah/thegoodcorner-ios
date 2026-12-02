@@ -140,7 +140,7 @@ final class ListingViewModel: ObservableObject {
         } catch is CancellationError {
             return nil
         } catch {
-            categoryState = .error("Impossible de charger les catégories.")
+            categoryState = .error(L10n.Listing.Error.categories)
             return nil
         }
     }
@@ -217,9 +217,9 @@ final class ListingViewModel: ObservableObject {
 
     private static func message(for error: Error) -> String {
         return switch error as? CustomError {
-        case .noInternetConnection: "Pas de connexion internet. Vérifiez votre connexion et réessayez."
-        case .serverError, .httpStatus: "Le serveur ne répond pas. Réessayez dans quelques instants."
-        default: "Une erreur est survenue lors du chargement des annonces."
+        case .noInternetConnection: L10n.Listing.Error.noInternet
+        case .serverError, .httpStatus: L10n.Listing.Error.server
+        default: L10n.Listing.Error.generic
         }
     }
 

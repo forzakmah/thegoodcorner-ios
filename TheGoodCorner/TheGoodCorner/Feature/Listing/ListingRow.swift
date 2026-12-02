@@ -18,7 +18,7 @@ struct ListingRow: View {
         layout
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilitySummary)
-            .accessibilityHint("Affiche le détail de l'annonce")
+            .accessibilityHint(L10n.Listing.Row.hint)
     }
 
     // "Véhicule, Clio 4, 8 500 €, publié le 4 novembre 2021, urgent"
@@ -29,9 +29,9 @@ struct ListingRow: View {
         }
         parts.append(listing.title)
         parts.append(listing.price.priceAsText)
-        parts.append("publié le \(listing.createdAt.formatted(date: .long, time: .omitted))")
+        parts.append(L10n.Listing.Row.publishedOn(listing.createdAt.formatted(date: .long, time: .omitted)))
         if listing.isUrgent {
-            parts.append("urgent")
+            parts.append(L10n.Listing.Row.urgent)
         }
         return parts.joined(separator: ", ")
     }

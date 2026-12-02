@@ -22,7 +22,7 @@ struct ImageTagView: View {
     let icon: Icon
     let style: Style
     
-    init(tag: String = "Urgent", icon: Icon = .flame, style: Style = .regular) {
+    init(tag: String = L10n.Common.urgent, icon: Icon = .flame, style: Style = .regular) {
         self.tag = tag
         self.icon = icon
         self.style = style

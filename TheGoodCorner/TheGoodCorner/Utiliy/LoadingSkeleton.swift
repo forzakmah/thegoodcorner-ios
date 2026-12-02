@@ -27,7 +27,7 @@ struct LoadingSkeleton: View {
         .allowsHitTesting(false)
         // The shapes are decorative: VoiceOver announces the loading state instead.
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Chargement des annonces")
+        .accessibilityLabel(L10n.Listing.loading)
     }
 
     private func rowSkeleton(titleWidth: CGFloat) -> some View {

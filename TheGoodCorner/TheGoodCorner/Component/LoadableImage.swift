@@ -49,7 +49,7 @@ struct LoadableImage: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: iconSize, height: iconSize)
-                    Text("Pas de photo")
+                    Text(L10n.Common.noPhoto)
                         .font(.caption2)
                 }
                 .foregroundStyle(.gray)

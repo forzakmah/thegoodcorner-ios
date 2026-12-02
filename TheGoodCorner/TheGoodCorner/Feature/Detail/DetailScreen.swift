@@ -21,7 +21,7 @@ struct DetailScreen: View {
                 .clipped()
                 // Informative image: one element with a label (the fallback's icon and text are not read separately).
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(listing.imagesUrl?.small == nil ? "Pas de photo" : "Photo de l'annonce \(listing.title)")
+                .accessibilityLabel(listing.imagesUrl?.small == nil ? L10n.Common.noPhoto : L10n.Detail.photo(listing.title))
                 .accessibilityAddTraits(.isImage)
             
             if listing.isUrgent {
@@ -58,7 +58,7 @@ struct DetailScreen: View {
     
     var secondaryDetail: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Description")
+            Text(L10n.Detail.descriptionTitle)
                 .font(.title3)
                 .bold()
             
@@ -71,13 +71,13 @@ struct DetailScreen: View {
     
     var notRequiredDetail: some View {
         HStack {
-            Text("Annonce n° \(listing.id)")
+            Text(L10n.Detail.listingNumber(listing.id))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             
             Spacer()
             
-            Button("Signaler", action: {})
+            Button(L10n.Detail.report, action: {})
         }
         .padding()
     }
@@ -96,7 +96,7 @@ struct DetailScreen: View {
                 Button {} label: {
                     Image(systemName: "heart")
                 }
-                .accessibilityLabel("Ajouter aux favoris")
+                .accessibilityLabel(L10n.Detail.addToFavorites)
             }
         }
         .ignoresSafeArea(edges: .top)
