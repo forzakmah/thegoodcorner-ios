@@ -25,7 +25,7 @@ final class ListingViewModel: ObservableObject {
     private let prefetchDistance = 5
     private(set) var page = 1
 
-    //MARK: private attributs
+    //MARK: private fields
 
     private let listingRepository: ListingRepository
     private let categoryRepository: CategoryRepository
@@ -37,7 +37,7 @@ final class ListingViewModel: ObservableObject {
     private var hasMore = false
     private var loadedIds = Set<Int>()
 
-    // MARK: public attributs
+    // MARK: public fields
 
     @Published var listingState: State<[Listing]> = .loading
     @Published var categoryState: State<[Category]> = .loading
@@ -60,7 +60,7 @@ final class ListingViewModel: ObservableObject {
         return listings.filter { categoryIds.contains($0.categoryId) }
     }
 
-    /// `true` while the server has more pages for the current search.
+    // `true` while the server has more pages for the current search.
     var canLoadMore: Bool {
         hasMore
     }
@@ -111,7 +111,7 @@ final class ListingViewModel: ObservableObject {
         listingState = .loading
         categoryState = .loading
 
-        // j'ai ajouté le sleep exprés pour le shimmer effect
+        // j'ai ajouté le sleep exprés pour le shimmer effect (Juste pour l'examen du test, pour pouvoir voir l'etat loading)
         if loadingDelay > 0 {
             try? await Task.sleep(nanoseconds: loadingDelay)
         }
