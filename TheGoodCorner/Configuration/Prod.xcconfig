@@ -1,0 +1,11 @@
+//
+//  Prod.xcconfig
+//  TheGoodCorner
+//
+//  Build settings for the Release configuration (production).
+//  APIConfig builds the base URL as "<API_SCHEME>://<API_HOST>".
+//
+
+// The test only ships a local server: replace these with the production scheme and host when one exists.
+API_SCHEME = http
+API_HOST = localhost:8080
